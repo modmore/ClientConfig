@@ -110,3 +110,10 @@ $_lang['clientconfig.global_values'] = 'Globaal';
 $_lang['clientconfig.config_for_context'] = 'Configuratie voor [[+context]]';
 $_lang['clientconfig.categories'] = 'Categoriën';
 $_lang['clientconfig.process_options'] = 'Verwerk tags in de opties';
+
+// Multiselect field type
+$_lang['clientconfig.xtype.multiselect'] = 'Meervoudige selectie';
+$_lang['clientconfig.multiselect.search'] = 'Zoeken…';
+
+$_lang['clientconfig.setting.multiselect_separator'] = 'Scheidingsteken voor meervoudige selectie';
+$_lang['clientconfig.setting.multiselect_separator_desc'] = 'Het scheidingsteken dat wordt gebruikt bij het opslaan van een meervoudige selectieveld in de database. Standaard: , (komma)';

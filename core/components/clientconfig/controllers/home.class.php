@@ -42,7 +42,7 @@ class ClientConfigHomeManagerController extends ClientConfigManagerController {
                     $googleFontsApiKey = $this->modx->getOption('clientconfig.google_fonts_api_key', null, '');
                     $sa['xtype'] = empty($googleFontsApiKey) ? 'textfield' : $sa['xtype'];
                 }
-                elseif ($sa['xtype'] === 'modx-combo' && $setting->get('process_options')) {
+                elseif (in_array($sa['xtype'], ['modx-combo', 'clientconfig-multiselect'], true) && $setting->get('process_options')) {
                     $inputOpts = $setting->get('options');
                     $this->modx->getParser();
                     $this->modx->parser->processElementTags('', $inputOpts, true, true);
@@ -94,11 +94,13 @@ class ClientConfigHomeManagerController extends ClientConfigManagerController {
         $this->addLastJavascript($this->clientconfig->config['jsUrl'].'mgr/sections/home.js');
 
         $contextAware = $this->modx->getOption('clientconfig.context_aware') ? 'true' : 'false';
+        $multiselectSeparator = $this->modx->getOption('clientconfig.multiselect_separator', null, ',');
         $this->addHtml('<script type="text/javascript">
         Ext.onReady(function() {
             ClientConfig.data = '.$this->modx->toJSON($this->tabs).';
             ClientConfig.contextAware = ' . $contextAware . ';
             ClientConfig.isAdmin = ' . (($this->clientconfig->hasAdminPermission()) ? '1' : '0') .';
+            ClientConfig.multiselectSeparator = ' . json_encode($multiselectSeparator) . ';
             MODx.load({ xtype: "clientconfig-page-home" });
         });
         </script>');

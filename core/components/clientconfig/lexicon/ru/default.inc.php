@@ -112,3 +112,10 @@ $_lang['clientconfig.global_values'] = 'Глобальные';
 $_lang['clientconfig.config_for_context'] = 'Конфигурация для [[+context]]';
 $_lang['clientconfig.categories'] = 'Категории';
 $_lang['clientconfig.process_options'] = 'Обрабатывать теги в параметрах';
+
+// Multiselect field type
+$_lang['clientconfig.xtype.multiselect'] = 'Множественный выбор';
+$_lang['clientconfig.multiselect.search'] = 'Поиск…';
+
+$_lang['clientconfig.setting.multiselect_separator'] = 'Разделитель множественного выбора';
+$_lang['clientconfig.setting.multiselect_separator_desc'] = 'Символ-разделитель, используемый при сохранении значений поля множественного выбора в базе данных. По умолчанию: , (запятая)';

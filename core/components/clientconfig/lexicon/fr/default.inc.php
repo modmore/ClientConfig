@@ -97,3 +97,10 @@ $_lang['clientconfig.error.xml_not_loaded'] = 'Le fichier téléchargé n\'est p
 $_lang['clientconfig.error.not_an_export'] = 'Le fichier téléchargé n\'est pas un fichier d\'export valide.';
 $_lang['clientconfig.error.importing_row'] = 'Un incident lors de la sauvegarde d\'une donnée importée est apparu&nbsp;: ';
 
+
+// Multiselect field type
+$_lang['clientconfig.xtype.multiselect'] = 'Sélection multiple';
+$_lang['clientconfig.multiselect.search'] = 'Rechercher…';
+
+$_lang['clientconfig.setting.multiselect_separator'] = 'Séparateur de sélection multiple';
+$_lang['clientconfig.setting.multiselect_separator_desc'] = 'Le caractère séparateur utilisé pour enregistrer les valeurs d\'un champ à sélection multiple en base de données. Défaut : , (virgule)';

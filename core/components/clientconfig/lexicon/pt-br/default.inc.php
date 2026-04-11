@@ -111,3 +111,10 @@ $_lang['clientconfig.global_values'] = 'Global';
 $_lang['clientconfig.config_for_context'] = 'Configuração para o contexto: [[+context]]';
 $_lang['clientconfig.categories'] = 'Categorias';
 $_lang['clientconfig.process_options'] = 'Processar Tags nas opções';
+
+// Multiselect field type
+$_lang['clientconfig.xtype.multiselect'] = 'Seleção múltipla';
+$_lang['clientconfig.multiselect.search'] = 'Pesquisar…';
+
+$_lang['clientconfig.setting.multiselect_separator'] = 'Separador de seleção múltipla';
+$_lang['clientconfig.setting.multiselect_separator_desc'] = 'O caractere separador usado para guardar os valores de um campo de seleção múltipla no banco de dados. Padrão: , (vírgula)';
