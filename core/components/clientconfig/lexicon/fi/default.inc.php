@@ -109,3 +109,10 @@ $_lang['clientconfig.global_values'] = 'Globaali';
 $_lang['clientconfig.config_for_context'] = 'Asetus [[+context]]:lle';
 $_lang['clientconfig.categories'] = 'Kategoriat';
 $_lang['clientconfig.process_options'] = 'Käsittele tagit optioissa';
+
+// Multiselect field type
+$_lang['clientconfig.xtype.multiselect'] = 'Monivalinta';
+$_lang['clientconfig.multiselect.search'] = 'Hae…';
+
+$_lang['clientconfig.setting.multiselect_separator'] = 'Monivalinnan erotin';
+$_lang['clientconfig.setting.multiselect_separator_desc'] = 'Erotin, jota käytetään monivalintakentän arvojen tallentamiseen tietokantaan. Oletus: , (pilkku)';

@@ -4,3 +4,32 @@
 .modx-tv-image-preview {
     margin-top: 7px;
 }
+
+/* Multiselect: expand (arrow-down) button */
+.x-superboxselect .x-superboxselect-btns .clientconfig-sbs-expand {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.x-superboxselect .x-superboxselect-btns .clientconfig-sbs-expand:before {
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: antialiased;
+    display: inline-block;
+    font-style: normal;
+    font-variant: normal;
+    text-rendering: auto;
+    font-family: "Font Awesome 5 Free", "Font Awesome 5 Brands";
+    font-weight: 900;
+    content: "\f078";
+}
+
+/* Shrink the btns container to only the expand button width */
+.x-superboxselect .x-superboxselect-btns:has(.clientconfig-sbs-expand) {
+    width: 30px;
+}

@@ -69,3 +69,10 @@ $_lang['clientconfig.to_client_view'] = 'Till klientvyn';
 $_lang['clientconfig.saved'] = 'Sparad';
 $_lang['clientconfig.saved.text'] = 'Inställningarna har blivit sparade.';
 $_lang['clientconfig.field_is_required'] = 'Detta alternativ kan inte lämnas tomt.';
+
+// Multiselect field type
+$_lang['clientconfig.xtype.multiselect'] = 'Flervalsruta';
+$_lang['clientconfig.multiselect.search'] = 'Sök…';
+
+$_lang['clientconfig.setting.multiselect_separator'] = 'Avgränsare för flerval';
+$_lang['clientconfig.setting.multiselect_separator_desc'] = 'Tecknet som används för att sammanfoga valda värden när ett flervalsfält sparas i databasen. Standard: , (kommatecken)';

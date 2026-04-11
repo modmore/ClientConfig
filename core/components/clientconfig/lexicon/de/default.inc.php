@@ -108,3 +108,10 @@ $_lang['clientconfig.global_values'] = 'Global';
 $_lang['clientconfig.config_for_context'] = 'Konfiguration für [[+context]]';
 $_lang['clientconfig.categories'] = 'Kategorien';
 $_lang['clientconfig.process_options'] = 'MODX-Syntax in Optionen auswerten';
+
+// Multiselect field type
+$_lang['clientconfig.xtype.multiselect'] = 'Mehrfachauswahl';
+$_lang['clientconfig.multiselect.search'] = 'Suchen…';
+
+$_lang['clientconfig.setting.multiselect_separator'] = 'Mehrfachauswahl-Trennzeichen';
+$_lang['clientconfig.setting.multiselect_separator_desc'] = 'Das Trennzeichen, das beim Speichern eines Mehrfachauswahl-Felds in der Datenbank verwendet wird. Standard: , (Komma)';

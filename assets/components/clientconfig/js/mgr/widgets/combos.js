@@ -48,6 +48,7 @@ ClientConfig.combo.FieldTypes = function(config) {
                 ['timefield', _('clientconfig.xtype.timefield')],
                 ['password', _('clientconfig.xtype.password')],
                 ['modx-combo', _('clientconfig.xtype.combobox')],
+                ['clientconfig-multiselect', _('clientconfig.xtype.multiselect')],
                 ['googlefontlist', _('clientconfig.xtype.googlefonts')],
                 ['clientconfig-line', _('clientconfig.xtype.line')]
             ]

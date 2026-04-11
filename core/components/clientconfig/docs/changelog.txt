@@ -1,3 +1,9 @@
+ClientConfig 2.6.0-rc1
+----------------------
+Released on 2026-04-10
+
+- Add Multi-select field type using MODX native SuperBoxSelect component with search, translated into all supported languages
+
 ClientConfig 2.5.0-pl
 ----------------------
 Released on 2025-02-01

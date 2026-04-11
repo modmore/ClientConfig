@@ -6,6 +6,7 @@ $s = array(
     'vertical_tabs' => false,
     'context_aware' => false,
     'google_fonts_api_key' => '',
+    'multiselect_separator' => ',',
 );
 
 $settings = array();

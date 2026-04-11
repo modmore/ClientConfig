@@ -219,6 +219,37 @@ Ext.extend(ClientConfig.page.Home,MODx.Component,{
                     field.mode = 'local';
                 }
 
+                if (field.xtype === 'clientconfig-multiselect') {
+                    var msOptions = value.options ? value.options.split('||') : [];
+                    var sbsData = [];
+                    Ext.each(msOptions, function(option) {
+                        var parts = option.split('==');
+                        if (parts[1]) {
+                            sbsData.push([parts[1].trim(), parts[0].trim()]);
+                        } else {
+                            sbsData.push([parts[0].trim(), parts[0].trim()]);
+                        }
+                    });
+                    field.xtype            = 'superboxselect';
+                    field.store            = new Ext.data.ArrayStore({
+                        mode  : 'local',
+                        fields: ['value', 'label'],
+                        data  : sbsData
+                    });
+                    field.valueField       = 'value';
+                    field.displayField     = 'label';
+                    field.hiddenName       = value.key;
+                    field.mode             = 'local';
+                    field.triggerAction    = 'all';
+                    field.minChars         = 0;
+                    field.valueDelimiter   = ClientConfig.multiselectSeparator || ',';
+                    field.emptyText        = _('clientconfig.multiselect.search');
+                    field.renderFieldBtns  = true;
+                    field.allowQueryAll    = true;
+                    field.clearBtnCls      = 'x-hide-display';
+                    field.expandBtnCls     = 'clientconfig-sbs-expand';
+                }
+
                 // Remove all extra definitions for the line divider
                 if (field.xtype === 'clientconfig-line') {
                     field = {
@@ -389,6 +420,14 @@ Ext.extend(ClientConfig.page.Home,MODx.Component,{
             var filePickers = fp.find('xtype', 'modx-panel-tv-file');
             Ext.each(filePickers, function(filePicker){
                 values[filePicker.name] = values['tv' + filePicker.name];
+            }, this);
+
+            // Fix multiselect: superboxselect creates one hidden input per item,
+            // which serialises as duplicate keys and breaks PHP. Overwrite with
+            // the single comma-separated string returned by getValue().
+            var multiSelects = fp.find('xtype', 'superboxselect');
+            Ext.each(multiSelects, function(ms) {
+                values[ms.hiddenName || ms.name] = ms.getValue();
             }, this);
 
             fp.el.mask(_('saving'));
