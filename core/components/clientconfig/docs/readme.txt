@@ -20,4 +20,7 @@ Possible uses include:
 - Keep contact details updated in one central location
 - Update the email-address a form sends notifications to.
 
+For translating configuration labels, descriptions and selectbox labels, see
+translations.md in this directory.
+
 Licensed under the MIT.

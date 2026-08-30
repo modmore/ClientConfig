@@ -34,7 +34,8 @@ class cgSettingSaveProcessor extends modProcessor {
 
             if (trim($value) === '' && $setting->get('is_required') &&
                 !in_array($setting->get('xtype'), array('checkbox', 'xcheckbox'), true)) {
-                $this->addFieldError($key, $setting->get('label') . ': ' . $this->modx->lexicon('clientconfig.field_is_required'));
+                $label = $this->modx->clientconfig->translate($setting->get('label'));
+                $this->addFieldError($key, $label . ': ' . $this->modx->lexicon('clientconfig.field_is_required'));
                 continue;
             }
 

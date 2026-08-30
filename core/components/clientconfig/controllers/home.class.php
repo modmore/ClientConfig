@@ -27,6 +27,8 @@ class ClientConfigHomeManagerController extends ClientConfigManagerController {
         $groups = $this->modx->getCollection('cgGroup', $c);
         foreach ($groups as $group) {
             $grp = $group->toArray();
+            $grp['label'] = $this->clientconfig->translate($grp['label']);
+            $grp['description'] = $this->clientconfig->translate($grp['description']);
             $grp['items'] = [];
 
             $c = $this->modx->newQuery('cgSetting');
@@ -34,6 +36,8 @@ class ClientConfigHomeManagerController extends ClientConfigManagerController {
             $c->sortby('label','ASC');
             foreach ($group->getMany('Settings', $c) as $setting) {
                 $sa = $setting->toArray();
+                $sa['label'] = $this->clientconfig->translate($sa['label']);
+                $sa['description'] = $this->clientconfig->translate($sa['description']);
                 if (in_array($sa['xtype'], ['checkbox','xcheckbox'], true)) {
                     $sa['value'] = (bool)$sa['value'];
                 }
@@ -47,6 +51,9 @@ class ClientConfigHomeManagerController extends ClientConfigManagerController {
                     $this->modx->getParser();
                     $this->modx->parser->processElementTags('', $inputOpts, true, true);
                     $sa['options'] = $inputOpts;
+                }
+                if ($sa['xtype'] === 'modx-combo') {
+                    $sa['optionData'] = $this->clientconfig->getOptionData($sa['options']);
                 }
                 $grp['items'][] = $sa;
             }

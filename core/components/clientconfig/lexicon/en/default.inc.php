@@ -113,3 +113,6 @@ $_lang['clientconfig.process_options'] = 'Process tags in options';
 $_lang['clientconfig.xtype.line'] = 'Line (divider)';
 $_lang['clientconfig.xtype.code'] = 'Code (requires Ace editor installed)';
 $_lang['clientconfig.xtype.email'] = 'Email';
+
+$_lang['setting_clientconfig.lexicon_topics'] = 'Additional lexicon topics';
+$_lang['setting_clientconfig.lexicon_topics_desc'] = 'Comma-separated lexicon topics (for example website:default, website:settings) for translating setting/group labels, descriptions and selectbox labels in the manager. Use %key or [[%key]] as the complete label or description. Topics use the manager user\'s language; setting values are not translated.';
