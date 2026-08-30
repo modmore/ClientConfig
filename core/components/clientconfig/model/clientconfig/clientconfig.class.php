@@ -34,6 +34,9 @@ class ClientConfig {
      */
     public $debug = false;
 
+    /** @var bool */
+    protected $lexiconTopicsLoaded = false;
+
 
     /**
      * @param \modX $modx
@@ -66,6 +69,58 @@ class ClientConfig {
         $this->modx->lexicon->load('clientconfig:default');
 
         $this->debug = (bool)$this->modx->getOption('clientconfig.debug',null,false);
+    }
+
+    /**
+     * Translate an explicit lexicon reference for display in the manager.
+     * Plain text and unknown references are left intact. Do not use this on
+     * setting values or on the editable configuration returned by admin grids.
+     *
+     * @param string $text A %key or [[%key]] reference, or literal text.
+     * @return string
+     */
+    public function translate($text) {
+        if (!is_string($text) || !preg_match('/^(?:%([a-zA-Z0-9_.-]+)|\[\[%([a-zA-Z0-9_.-]+)\]\])$/D', $text, $matches)) {
+            return $text;
+        }
+
+        // MODX resolves the manager user's language into cultureKey before
+        // invoking both manager controllers and connector processors.
+        $language = $this->modx->getOption('cultureKey', null, 'en', true);
+        if (!$this->lexiconTopicsLoaded) {
+            $topics = $this->modx->getOption('clientconfig.lexicon_topics', null, '');
+            foreach (explode(',', $topics) as $topic) {
+                $topic = trim($topic);
+                if ($topic !== '') {
+                    $parts = explode(':', $topic);
+                    $name = array_pop($parts);
+                    $namespace = count($parts) ? array_pop($parts) : 'core';
+                    $this->modx->lexicon->load($language . ':' . $namespace . ':' . $name);
+                }
+            }
+            $this->lexiconTopicsLoaded = true;
+        }
+
+        $key = $matches[1] !== '' ? $matches[1] : $matches[2];
+        return $this->modx->lexicon->exists($key, $language) ? $this->modx->lexicon($key, array(), $language) : $text;
+    }
+
+    /**
+     * Build selectbox data without translating the submitted option values.
+     * Keep labels separate from the option delimiters: translations may contain
+     * either || or ==. Match the existing manager's label==value parsing.
+     *
+     * @param string $options
+     * @return array
+     */
+    public function getOptionData($options) {
+        $data = array();
+        foreach (explode('||', (string)$options) as $option) {
+            $parts = explode('==', $option);
+            $value = isset($parts[1]) && $parts[1] !== '' ? $parts[1] : $parts[0];
+            $data[] = array($value, $this->translate($parts[0]));
+        }
+        return $data;
     }
 
     /**

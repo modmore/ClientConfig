@@ -194,24 +194,10 @@ Ext.extend(ClientConfig.page.Home,MODx.Component,{
                 }
 
                 if (field.xtype === 'modx-combo') {
-                    var options = value.options.split('||');
-                    var data = [];
-                    Ext.each(options, function(option, index) {
-                        option = option.split('==');
-                        if (option[1]) {
-                            data.push([
-                                option[1],
-                                option[0]
-                            ]);
-                        } else {
-                            data.push([option[0],option[0]]);
-                        }
-                    });
-
                     field.store = new Ext.data.ArrayStore({
                         mode: 'local',
                         fields: ['value','label'],
-                        data: data
+                        data: value.optionData
                     });
                     field.hiddenName = value.key;
                     field.valueField = 'value';
