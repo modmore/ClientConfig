@@ -50,10 +50,11 @@ class ClientConfigHomeManagerController extends ClientConfigManagerController {
                 }
                 $grp['items'][] = $sa;
             }
-            $tabs[] = $grp;
+            $grp['children'] = [];
+            $tabs[$grp['id']] = $grp;
         }
         $this->loadRichTextEditor();
-        $this->tabs = $tabs;
+        $this->tabs = $this->buildTree($tabs);
 
         if (array_key_exists('context', $scriptProperties) && $this->modx->getOption('clientconfig.context_aware')) {
             $key = $scriptProperties['context'];
@@ -67,6 +68,52 @@ class ClientConfigHomeManagerController extends ClientConfigManagerController {
                 </script>');
             }
         }
+    }
+
+    /**
+     * Nest the groups below their parent. The sort order of the groups is retained.
+     *
+     * @param array $groups Groups keyed by id.
+     * @return array
+     */
+    protected function buildTree(array $groups) {
+        $this->modx->loadClass('cgGroup');
+        $map = [];
+        foreach ($groups as $id => $group) {
+            $map[(int)$id] = ['label' => '', 'parent' => (int)$group['parent']];
+        }
+
+        // Groups with a missing parent or within a loop are shown on the top level
+        $roots = [];
+        $children = [];
+        foreach ($map as $id => $group) {
+            if (!isset($map[$group['parent']]) || cgGroup::isInLoop($map, $id)) {
+                $roots[] = $id;
+            } else {
+                $children[$group['parent']][] = $id;
+            }
+        }
+
+        return $this->buildBranch($roots, $children, $groups);
+    }
+
+    /**
+     * @param int[] $ids
+     * @param array $children Ids of the child groups keyed by the parent id.
+     * @param array $groups Groups keyed by id.
+     * @return array
+     */
+    protected function buildBranch(array $ids, array $children, array $groups) {
+        $branch = [];
+        foreach ($ids as $id) {
+            $group = $groups[$id];
+            if (isset($children[$id])) {
+                $group['children'] = $this->buildBranch($children[$id], $children, $groups);
+            }
+            $branch[] = $group;
+        }
+
+        return $branch;
     }
 
     /**

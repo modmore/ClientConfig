@@ -26,6 +26,7 @@ if ($object->xpdo) {
 
             $manager->addField('cgSetting', 'sortorder');
             $manager->addField('cgGroup', 'sortorder');
+            $manager->addField('cgGroup', 'parent');
 
             $manager->alterField('cgSetting', 'value', array());
             $manager->alterField('cgSetting', 'default', array());

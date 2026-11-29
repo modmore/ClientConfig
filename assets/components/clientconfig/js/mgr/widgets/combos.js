@@ -6,11 +6,11 @@ ClientConfig.combo.Groups = function(config) {
             action: 'mgr/groups/getlist',
             combo: true
         },
-        fields: ['id','label'],
+        fields: ['id','label','path'],
         hiddenName: config.name || 'group',
         pageSize: 15,
         valueField: 'id',
-        displayField: 'label'
+        displayField: 'path'
     });
     ClientConfig.combo.Groups.superclass.constructor.call(this,config);
 
@@ -25,6 +25,36 @@ ClientConfig.combo.Groups = function(config) {
 };
 Ext.extend(ClientConfig.combo.Groups,MODx.combo.ComboBox);
 Ext.reg('clientconfig-combo-groups',ClientConfig.combo.Groups);
+
+
+ClientConfig.combo.ParentGroups = function(config) {
+    config = config || {};
+    Ext.applyIf(config,{
+        url: ClientConfig.config.connectorUrl,
+        baseParams: {
+            action: 'mgr/groups/getlist',
+            combo: true,
+            parents: true,
+            exclude: config.exclude || 0,
+            limit: 0
+        },
+        fields: ['id','label','path'],
+        hiddenName: config.name || 'parent',
+        pageSize: 0,
+        valueField: 'id',
+        displayField: 'label',
+        // The empty option is added at the top of the list by the processor
+        autoLoad: true
+    });
+    ClientConfig.combo.ParentGroups.superclass.constructor.call(this,config);
+
+    // Display the label of the current value, once the options are available
+    this.store.on('load', function() {
+        this.setValue(this.getValue() || 0);
+    }, this);
+};
+Ext.extend(ClientConfig.combo.ParentGroups,MODx.combo.ComboBox);
+Ext.reg('clientconfig-combo-parent-groups',ClientConfig.combo.ParentGroups);
 
 
 ClientConfig.combo.FieldTypes = function(config) {

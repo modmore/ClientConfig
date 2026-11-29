@@ -14,6 +14,8 @@ ClientConfig.grid.Groups = function(config) {
             {name: 'label', type: 'string'},
             {name: 'description', type: 'string'},
             {name: 'sortorder', type: 'int'},
+            {name: 'parent', type: 'int'},
+            {name: 'parent_label', type: 'string'},
             {name: 'settings_count', type: 'int'}
         ],
         paging: true,
@@ -29,6 +31,10 @@ ClientConfig.grid.Groups = function(config) {
 			editor: { xtype: 'textfield' },
 		    sortable: true,
 			width: .3
+		},{
+			header: _('clientconfig.parent_group'),
+			dataIndex: 'parent_label',
+			width: .2
 		},{
 			header: _('clientconfig.description'),
 			dataIndex: 'description',
@@ -90,7 +96,8 @@ Ext.extend(ClientConfig.grid.Groups,MODx.grid.Grid,{
                 },scope: this},
                 scope: this
             },
-            isUpdate: true
+            isUpdate: true,
+            record: record
         });
         win.setValues(record);
         win.show();

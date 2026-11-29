@@ -4,3 +4,22 @@
 .modx-tv-image-preview {
     margin-top: 7px;
 }
+.main-wrapper + .clientconfig-subtabs {
+    border-top: 1px solid #e4e4e4;
+}
+
+/*
+ * Ext sets pixel widths and the MODX theme narrows every panel below vertical tabs, which both adds up with nested
+ * tabs. So the wrappers of the nested tabs get their width from their parent instead.
+ */
+.tvs-wrapper > .x-panel-bwrap,
+.tvs-wrapper > .x-panel-bwrap > .x-panel-body,
+.clientconfig-subtabs,
+.clientconfig-subtabs > .x-tab-panel-bwrap > .x-tab-panel-body,
+.clientconfig-subtabs.modx-tabs > .x-tab-panel-header,
+.clientconfig-subtabs.modx-tabs > .x-tab-panel-header > .x-tab-strip-wrap {
+    width: auto !important;
+}
+.vertical-tabs-panel .clientconfig-subtabs.modx-tabs > .x-tab-panel-bwrap {
+    width: auto;
+}

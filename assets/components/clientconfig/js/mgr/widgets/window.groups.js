@@ -23,6 +23,14 @@ ClientConfig.window.Group = function(config) {
             allowBlank: false,
             anchor: '100%'
         },{
+            xtype: 'clientconfig-combo-parent-groups',
+            name: 'parent',
+            hiddenName: 'parent',
+            fieldLabel: _('clientconfig.parent_group'),
+            exclude: (config.record) ? config.record.id : 0,
+            value: (config.record) ? config.record.parent : 0,
+            anchor: '100%'
+        },{
             xtype: 'numberfield',
             name: 'sortorder',
             fieldLabel: _('clientconfig.sortorder'),

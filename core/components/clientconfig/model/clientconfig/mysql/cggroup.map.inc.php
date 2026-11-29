@@ -9,6 +9,7 @@ $xpdo_meta_map['cgGroup']= array (
     'label' => '',
     'description' => '0',
     'sortorder' => 0,
+    'parent' => 0,
   ),
   'fieldMeta' => 
   array (
@@ -35,9 +36,33 @@ $xpdo_meta_map['cgGroup']= array (
       'null' => false,
       'default' => 0,
     ),
+    'parent' => 
+    array (
+      'dbtype' => 'int',
+      'precision' => '10',
+      'phptype' => 'integer',
+      'null' => false,
+      'default' => 0,
+    ),
   ),
   'aggregates' => 
   array (
+    'Parent' => 
+    array (
+      'class' => 'cgGroup',
+      'cardinality' => 'one',
+      'local' => 'parent',
+      'foreign' => 'id',
+      'owner' => 'foreign',
+    ),
+    'Children' => 
+    array (
+      'class' => 'cgGroup',
+      'cardinality' => 'many',
+      'local' => 'id',
+      'foreign' => 'parent',
+      'owner' => 'local',
+    ),
     'Settings' => 
     array (
       'class' => 'cgSetting',

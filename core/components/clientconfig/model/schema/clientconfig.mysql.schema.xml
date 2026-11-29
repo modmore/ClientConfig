@@ -22,7 +22,10 @@
         <field key="label" dbtype="varchar" precision="75" phptype="string" null="false" default="" />
         <field key="description" dbtype="text" phptype="string" null="false" default="0" />
         <field key="sortorder" dbtype="int" precision="10" phptype="integer" null="false" default="0" />
+        <field key="parent" dbtype="int" precision="10" phptype="integer" null="false" default="0" />
 
+        <aggregate alias="Parent" class="cgGroup" cardinality="one" local="parent" foreign="id" owner="foreign" />
+        <aggregate alias="Children" class="cgGroup" cardinality="many" local="id" foreign="parent" owner="local" />
         <aggregate alias="Settings" class="cgSetting" cardinality="many" local="id" foreign="group" owner="local"  />
     </object>
 
