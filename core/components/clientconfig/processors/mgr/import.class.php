@@ -53,7 +53,10 @@ abstract class ClientConfigImportProcessor extends modProcessor
             $this->modx->removeCollection($this->classKey, array());
         }
 
+        // Maps the ids in the file to the imported objects
+        $imported = array();
         foreach ($data as $row) {
+            $originalId = array_key_exists('id', $row) ? (int)$row['id'] : 0;
             /** @var xPDOObject $importedObject */
             $importedObject = false;
             switch ($this->mode) {
@@ -74,9 +77,21 @@ abstract class ClientConfigImportProcessor extends modProcessor
             if (!$importedObject->save()) {
                 return $this->failure($this->modx->lexicon('clientconfig.error.importing_row') . print_r($row, true));
             }
+            $imported[$originalId] = array('object' => $importedObject, 'row' => $row);
         }
+
+        $this->afterImport($imported);
 
 
         return $this->success();
+    }
+
+    /**
+     * Hook to process the imported objects after all of them have been saved.
+     *
+     * @param array $imported Array of ['object' => xPDOObject, 'row' => array], keyed by the id in the file.
+     */
+    public function afterImport(array $imported)
+    {
     }
 }

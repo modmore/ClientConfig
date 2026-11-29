@@ -1,3 +1,10 @@
+ClientConfig 2.6.0-pl
+----------------------
+Not released yet
+
+- Add nested groups, displayed as nested tabs with alternating orientation
+- Add system setting clientconfig.max_depth to limit the group levels (default 2, 0 means no limit)
+
 ClientConfig 2.5.0-pl
 ----------------------
 Released on 2025-02-01

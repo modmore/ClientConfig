@@ -78,20 +78,45 @@ Ext.extend(ClientConfig.page.Home,MODx.Component,{
 
             var hash = window.location.hash.substr(1);
             if (hash.length > 0) {
-                var id = 'clientconfig-home-tab-' + hash,
-                    tabPanel = Ext.getCmp('clientconfig-page-home-tabs');
-                if (tabPanel && tabPanel.items.keys.indexOf(id) !== -1) {
-                    tabPanel.setActiveTab(id);
+                var tab = Ext.getCmp('clientconfig-home-tab-' + hash),
+                    path = [];
+                while (tab && tab.ownerCt) {
+                    if (tab.ownerCt instanceof Ext.TabPanel) {
+                        path.unshift(tab);
+                    }
+                    tab = tab.ownerCt;
                 }
+                // Activate from the outer to the inner tab panel
+                Ext.each(path, function(item) {
+                    item.ownerCt.setActiveTab(item);
+                });
             }
 
         }, 150)
     },
     getTabs: function() {
-        var tabs = [],
-            rtes = [];
+        var rtes = [],
+            tabs = this.buildTabs(ClientConfig.data, rtes);
 
-        Ext.each(ClientConfig.data, function(tabData) {
+        this.rtes = rtes;
+
+        if (tabs.length < 1) {
+            return [{
+                title: _('clientconfig.no_configuration_yet'),
+                items: [{
+                    html: '<p>'+_('clientconfig.no_configuration_yet.desc')+'</p>',
+                    bodyCssClass: 'panel-desc'
+                }]
+            }];
+        }
+
+        return tabs;
+    },
+
+    buildTabs: function(groups, rtes, depth = 0) {
+        var tabs = [];
+
+        Ext.each(groups, function(tabData) {
             var fields = [];
             Ext.iterate(tabData.items, function(value) {
                 var field = {
@@ -247,8 +272,10 @@ Ext.extend(ClientConfig.page.Home,MODx.Component,{
                 }
             });
 
-            /* Only create the tab if there are fields in it. */
-            if (fields.length >= 1) {
+            var childTabs = this.buildTabs(tabData.children || [], rtes, depth + 1);
+
+            /* Only create the tab if there are fields or subtabs in it. */
+            if (fields.length >= 1 || childTabs.length >= 1) {
                 var tab = {
                     id: 'clientconfig-home-tab-' + tabData.id,
                     title: tabData.label,
@@ -262,32 +289,55 @@ Ext.extend(ClientConfig.page.Home,MODx.Component,{
                         html: '<p>'+tabData.description+'</p>'
                     });
                 }
-                tab.items.push({
-                    cls: 'main-wrapper',
-                    items: fields,
-                    xtype: 'panel',
-                    layout: 'form',
-                    labelAlign: 'top',
-                    labelSeparator: '',
-                    width: '85%'
-                });
+                if (fields.length >= 1) {
+                    tab.items.push({
+                        cls: 'main-wrapper',
+                        items: fields,
+                        xtype: 'panel',
+                        layout: 'form',
+                        labelAlign: 'top',
+                        labelSeparator: '',
+                        width: '85%'
+                    });
+                }
+                if (childTabs.length >= 1) {
+                    tab.items.push(this.getSubTabPanel(tabData.id, childTabs, depth + 1));
+                }
                 tabs.push(tab);
             }
-        });
-
-        this.rtes = rtes;
-
-        if (tabs.length < 1) {
-            return [{
-                title: _('clientconfig.no_configuration_yet'),
-                items: [{
-                    html: '<p>'+_('clientconfig.no_configuration_yet.desc')+'</p>',
-                    bodyCssClass: 'panel-desc'
-                }]
-            }];
-        }
+        }, this);
 
         return tabs;
+    },
+
+    getSubTabPanel: function(groupId, items, depth) {
+        var id = 'clientconfig-page-home-subtabs-' + groupId,
+            // The orientation alternates with every level
+            vertical = !!ClientConfig.config.verticalTabs !== (depth % 2 === 1);
+
+        return {
+            xtype: vertical ? 'modx-vtabs' : 'modx-tabs',
+            cls: vertical ? 'vertical-tabs-panel clientconfig-subtabs' : 'modx-tabs clientconfig-subtabs',
+            id: id,
+            border: false,
+            deferredRender: false,
+            defaults: {
+                border: false,
+                autoHeight: true,
+                defaults: {
+                    border: false
+                }
+            },
+            items: items,
+            stateful: true,
+            stateId: id,
+            stateEvents: ['tabchange'],
+            getState: function () {
+                return {
+                    activeTab: this.items.indexOf(this.getActiveTab())
+                };
+            }
+        };
     },
 
     getButtons: function() {

@@ -8,6 +8,9 @@ class cgSettingGetListProcessor extends modObjectGetListProcessor {
     public $defaultSortField = 'label';
     public $defaultSortDirection = 'ASC';
 
+    /** @var array|null Label and parent of all groups */
+    protected $map = null;
+
     /**
      * @param xPDOQuery $c
      * @return xPDOQuery
@@ -34,6 +37,14 @@ class cgSettingGetListProcessor extends modObjectGetListProcessor {
      */
     public function prepareRow(xPDOObject $object) {
         $row = $object->toArray('', false, true);
+        if ($this->map === null) {
+            $this->modx->loadClass('cgGroup');
+            $this->map = cgGroup::getMap($this->modx);
+        }
+        $path = cgGroup::getPath($this->map, $object->get('group'));
+        if ($path !== '') {
+            $row['group_label'] = $path;
+        }
         return $row;
     }
 }
